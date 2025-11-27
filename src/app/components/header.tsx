@@ -5,18 +5,23 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { Menu, X, User, LogOut, Settings, ShoppingCart } from "lucide-react";
 import { useCart } from "../context/cart_context";
+import Navbar from "./navbar";
 
-export default function Navbar() {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
+  const cartRef = useRef<HTMLDivElement>(null);
   const { cart, removeFromCart, clearCart } = useCart();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
         setProfileOpen(false);
+      }
+      if (cartRef.current && !cartRef.current.contains(e.target as Node)) {
+        setCartOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -29,47 +34,26 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-container">
         {/* LEFT: LOGO */}
-        <div className="nav-left">
+        <Link href="/" className="nav-left logo-link">
           <div className="logo-icon">🛍️</div>
           <h1 className="logo-text">Fake API Store</h1>
-        </div>
+        </Link>
 
         {/* CENTER NAVIGATION */}
-        <nav className="nav-center">
-          <Link href="/" className="nav-link active">
-            Home
-          </Link>
-          <Link href="/products" className="nav-link">
-            Products
-          </Link>
-          <Link href="/about" className="nav-link">
-            About
-          </Link>
-          <Link href="/services" className="nav-link">
-            Services
-          </Link>
-          <Link href="/pricing" className="nav-link">
-            Pricing
-          </Link>
-          <Link href="/contact" className="nav-link">
-            Contact
-          </Link>
-          <Link href="/checkout" className="nav-link">
-            Checkout
-          </Link>
-        </nav>
+        <Navbar />
 
         {/* RIGHT: CART + PROFILE */}
         <div className="nav-right">
           {/* 🛒 Cart Button */}
-          <div className="cart-icon" onClick={() => setCartOpen(!cartOpen)}>
-            <ShoppingCart size={24} />
-            {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
-          </div>
+          <div className="cart-section" ref={cartRef}>
+            <div className="cart-icon" onClick={() => setCartOpen(!cartOpen)}>
+              <ShoppingCart size={24} />
+              {totalItems > 0 && <span className="cart-badge">{totalItems}</span>}
+            </div>
 
-          {/* Cart Dropdown */}
-          {cartOpen && (
-            <div className="cart-dropdown">
+            {/* Cart Dropdown */}
+            {cartOpen && (
+              <div className="cart-dropdown">
               <h4>Shopping Cart</h4>
               {cart.length === 0 ? (
                 <p className="empty-cart">Your cart is empty.</p>
@@ -95,8 +79,9 @@ export default function Navbar() {
                   </button>
                 </>
               )}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
 
           {/* Profile Dropdown */}
           <div className="profile-section" ref={profileRef}>
@@ -133,26 +118,7 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <nav className="mobile-menu open">
-          <Link href="/" className="nav-link active">
-            Home
-          </Link>
-          <Link href="/about" className="nav-link">
-            About
-          </Link>
-          <Link href="/services" className="nav-link">
-            Services
-          </Link>
-          <Link href="/pricing" className="nav-link">
-            Pricing
-          </Link>
-          <Link href="/contact" className="nav-link">
-            Contact
-          </Link>
-          <Link href="/checkout" className="nav-link">
-            Checkout
-          </Link>
-        </nav>
+        <Navbar isMobile={true} onLinkClick={() => setMenuOpen(false)} />
       )}
     </header>
   );

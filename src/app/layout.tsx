@@ -2,16 +2,24 @@
 
 import "./globals.css";
 
-import Navbar from "./components/header";
+import Header from "./components/header";
 import Footer from "./components/footer";
 import { CartProvider } from "./context/cart_context";
 import { AuthProvider } from "./context/auth_context";
-import { Playfair_Display } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 
 const playfairDisplay = Playfair_Display({ 
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  variable: "--font-playfair",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-inter",
 });
 
 export const metadata = {
@@ -22,11 +30,11 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={playfairDisplay.className}>
+      <body className={`${inter.variable} ${playfairDisplay.variable}`}>
         {/* ✅ Wrap EVERYTHING inside CartProvider */}
         <CartProvider>
           {/* HEADER */}
-          <Navbar />
+          <Header />
 
           {/* MAIN CONTENT */}
           <AuthProvider>{children}</AuthProvider>

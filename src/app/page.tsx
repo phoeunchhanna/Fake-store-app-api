@@ -46,16 +46,17 @@ export default function Home() {
     <>
       <Banner />
       <div className="container">
-        <div className="container category-bar">
+        <div className="category-bar">
           <select
             id="category"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
+            className="category-select"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>
-                {cat}
+                {cat.charAt(0).toUpperCase() + cat.slice(1).replace(/'/g, "'")}
               </option>
             ))}
           </select>

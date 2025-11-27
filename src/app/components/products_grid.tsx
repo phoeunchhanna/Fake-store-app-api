@@ -19,6 +19,11 @@ interface ProductGridProps {
 }
 
 export default function ProductGrid({ products, handleAddCart }: ProductGridProps) {
+  const truncateTitle = (title: string) => {
+    if (title.length <= 10) return title;
+    return title.substring(0, 10) + "...";
+  };
+
   return (
     <div className="product-grid">
       {products.map((p) => (
@@ -27,10 +32,11 @@ export default function ProductGrid({ products, handleAddCart }: ProductGridProp
             <Image
               src={p.image}
               alt={p.title}
-              width={300}     // adjust width
-              height={300}    // adjust height
+              width={300}
+              height={300}
               className="product-image"
-              priority={true} // optional, only for LCP images
+              priority={p.id <= 4}
+              loading={p.id <= 4 ? "eager" : "lazy"}
             />
             <span className="badge">Up to 20% off</span>
             <div className="icons">
@@ -41,17 +47,7 @@ export default function ProductGrid({ products, handleAddCart }: ProductGridProp
 
           <div className="product-info">
             <div className="title">
-              <h3>{p.title}</h3>
-            </div>
-
-            <div className="rating">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className={`star ${i < Math.round(p.rating?.rate || 0) ? "filled" : ""}`}
-                />
-              ))}
-              <span className="count">({p.rating?.count ?? 0})</span>
+              <h3>{truncateTitle(p.title)}</h3>
             </div>
 
             <p className="category">{p.category}</p>
